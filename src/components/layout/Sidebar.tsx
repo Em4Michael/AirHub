@@ -190,6 +190,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { label: "Quiz setup", href: "/dashboard/usrater/quiz/admin", icon: <HelpCircle className="w-4 h-4" />, adminOnly: true },
         { label: "Earnings", href: "/dashboard/usrater/earnings", icon: <DollarSign className="w-4 h-4" />, raterOnly: true },
         { label: "Administration", href: "/dashboard/usrater/admin", icon: <Shield className="w-4 h-4" />, adminOnly: true },
+        { label: "Profiles & earnings", href: "/dashboard/usrater/profiles", icon: <Users className="w-4 h-4" />, adminOnly: true },
         { label: "Payroll", href: "/dashboard/usrater/payroll", icon: <Briefcase className="w-4 h-4" />, superOnly: true },
         { label: "Practice usage", href: "/dashboard/usrater/usage", icon: <TrendingUp className="w-4 h-4" />, superOnly: true },
       ],

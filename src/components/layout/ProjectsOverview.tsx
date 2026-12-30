@@ -217,10 +217,20 @@ export default function ProjectsOverview({ title = 'Projects Overview' }: { titl
         { label: 'Hours this period', node: <p className="text-xl font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>{raterData.hours}</p> },
         { label: 'Hourly rate', node: <p className="text-xl font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>{raterData.hourlyRate ? usd(raterData.hourlyRate) : 'Not set'}</p> },
         { label: 'Entries to review', node: <p className="text-xl font-black tabular-nums" style={{ color: 'var(--accent-color)' }}>{raterData.pendingLogs}</p> },
+        ...([
+          ['Money received, all time', raterData.company?.amount],
+          ['Raters earned', raterData.company?.raterPay],
+          ['Partners earned', raterData.company?.partnerTotal],
+          ['Admin earned', raterData.company?.adminEarnings],
+        ] as const).map(([label, value]) => ({
+          label,
+          node: <p className="text-xl font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>{usd(value ?? 0)}</p>,
+        })),
       ] : [],
       note: null,
       links: [
         { label: 'Approve users & review', href: '/dashboard/usrater/admin' },
+        { label: 'Profiles & earnings',    href: '/dashboard/usrater/profiles' },
         { label: 'Rating practice',        href: '/dashboard/usrater/practice' },
       ],
     },

@@ -77,6 +77,14 @@ export default function RaterDashboard() {
       </PageTitle>
 
       {error && <Alert type="error" message={error} />}
+      {data.profile && (
+        <p className={`${box} px-4 py-3 text-sm`} style={boxStyle}>
+          Your assigned profile: <strong style={{ color: 'var(--text-primary)' }}>{data.profile}</strong>
+        </p>
+      )}
+      {period && !data.profile && (
+        <Alert type="info" message="You need an assigned profile before you can enter time. Ask the super admin." />
+      )}
 
       {period && (
         <>
@@ -94,7 +102,7 @@ export default function RaterDashboard() {
             )}
           </div>
 
-          {!payout && (
+          {!payout && data.profile && (
             <form onSubmit={submit} className={`${box} grid gap-3 p-4 sm:grid-cols-3`} style={boxStyle}>
               <label className="text-sm">Week (Sunday to Saturday)
                 <select required className={field} style={fieldStyle} value={form.date}

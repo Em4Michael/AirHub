@@ -35,6 +35,7 @@ export interface Payout {
 }
 export interface Bank { bankName?: string; accountNumber?: string; accountName?: string }
 export interface Summary {
+  profile?: string | null;
   today: string;
   anchorDate: string;
   period: Period | null;
@@ -59,6 +60,7 @@ export interface Overview {
   hourlyRate: number | null;
   hours: number;
   earnings: number;
+  company?: { amount: number; fee: number; raterPay: number; partnerTotal: number; adminEarnings: number };
 }
 export interface Analysis {
   _id: string;
